@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOURNAMENT LINEUPS | PSL</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Kanit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        /* LIQUID GLASS THEME */
+        :root {
+            --pure-black: #000000;
+            --deep-black: #0a0a0a;
+            --soft-black: #111111;
+            --charcoal: #1a1a1a;
+            --graphite: #2a2a2a;
+            
+            --pure-white: #ffffff;
+            --soft-white: rgba(255, 255, 255, 0.9);
+            --mist-white: rgba(255, 255, 255, 0.6);
+            --frost-white: rgba(255, 255, 255, 0.1);
+            --ghost-white: rgba(255, 255, 255, 0.05);
+            
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            
+            --liquid-glow: rgba(255, 255, 255, 0.3);
+            --liquid-sheen: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 100%);
+            
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Space Grotesk', 'Kanit', sans-serif;
+            
+            --border-radius-sm: 12px;
+            --border-radius-md: 20px;
+            --border-radius-lg: 28px;
+            --border-radius-xl: 40px;
+            
+            --success: #10b981;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            background: var(--deep-black); 
+            font-family: var(--font-body);
+            color: var(--soft-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: ambientMove 20s ease-in-out infinite;
+        }
+        
+        @keyframes ambientMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-2%, 2%) scale(1.1); }
+        }
+
+        /* Liquid Glass Navbar */
+        .navbar { 
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            padding: 16px 24px; 
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        
+        .brand { 
+            font-family: var(--font-display); 
+            font-weight: 800; 
+            font-size: 1.6rem;
+            color: var(--pure-white);
+            letter-spacing: 2px;
+        } 
+        
+        .brand span { 
+            color: var(--mist-white);
+            font-weight: 400;
+        }
+        
+        .nav-links { display: flex; gap: 8px; }
+        
+        .nav-btn { 
+            padding: 10px 18px; 
+            border-radius: var(--border-radius-sm); 
+            border: 1px solid var(--glass-border); 
+            background: var(--ghost-white);
+            color: var(--soft-white);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover { 
+            background: var(--glass-bg);
+            border-color: var(--glass-highlight);
+            color: var(--pure-white);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero { 
+            background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.02) 100%);
+            padding: 50px 20px; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-title { 
+            font-family: var(--font-display); 
+            font-weight: 800; 
+            font-size: 2rem; 
+            color: var(--pure-white);
+            position: relative; 
+            z-index: 1;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+        
+        .hero-sub { 
+            color: var(--mist-white); 
+            font-size: 1rem; 
+            margin-top: 12px; 
+            position: relative; 
+            z-index: 1;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .hero-stats { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stat { 
+            text-align: center; 
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-stat:hover {
+            border-color: var(--glass-highlight);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .hero-stat-value { 
+            font-family: var(--font-display); 
+            font-weight: 800; 
+            font-size: 1.8rem; 
+            color: var(--pure-white);
+            line-height: 1;
+            text-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+        
+        .hero-stat-label { 
+            font-size: 0.7rem; 
+            color: var(--mist-white); 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-top: 6px;
+            font-weight: 600;
+            font-family: var(--font-display);
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+        /* TEAMS GRID - Liquid Glass */
+        .teams-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .team-card { 
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: var(--border-radius-lg); 
+            border: 1px solid var(--glass-border); 
+            padding: 24px; 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--liquid-sheen);
+            transition: left 0.7s;
+            pointer-events: none;
+        }
+        
+        .team-card:hover::before {
+            left: 100%;
+        }
+        
+        .team-card:hover { 
+            transform: translateY(-8px);
+            border-color: var(--glass-highlight);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(255,255,255,0.05);
+        }
+        
+        .team-header { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 20px; 
+        }
+        
+        .team-logo { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .team-info { flex: 1; }
+        
+        .team-name { 
+            font-weight: 700; 
+            color: var(--pure-white);
+            margin-bottom: 4px;
+            font-size: 1.1rem;
+        }
+        
+        .team-tag { 
+            font-size: 0.8rem; 
+            color: var(--mist-white);
+            letter-spacing: 1px;
+            font-family: var(--font-display);
+        }
+        
+        .team-status { 
+            padding: 6px 12px; 
+            border-radius: 20px; 
+            font-size: 0.65rem; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            font-family: var(--font-display);
+        }
+        
+        .team-status.approved { 
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .team-status.pending { 
+            background: var(--ghost-white);
+            color: var(--mist-white);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .team-lineup-preview { 
+            display: flex; 
+            gap: 8px; 
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .player-mini { 
+            width: 35px; 
+            height: 35px; 
+            border-radius: 50%; 
+            background: var(--charcoal);
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 0.75rem; 
+            color: var(--pure-white);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .player-mini.more { 
+            background: var(--ghost-white);
+            color: var(--mist-white);
+        }
+        
+        .team-footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding-top: 15px; 
+            border-top: 1px solid var(--glass-border); 
+        }
+        
+        .team-players { 
+            font-size: 0.85rem; 
+            color: var(--mist-white);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .team-players i { color: var(--pure-white); }
+        
+        .btn-view { 
+            padding: 8px 16px; 
+            border-radius: var(--border-radius-sm); 
+            border: none; 
+            background: var(--pure-white);
+            color: var(--pure-black); 
+            font-family: var(--font-display); 
+            font-weight: 700; 
+            font-size: 0.7rem; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn-view:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,255,255,0.2);
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center; 
+            padding: 60px 20px; 
+            color: var(--mist-white);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius-lg); 
+            border: 1px dashed var(--glass-border);
+        }
+        
+        .empty-state i { 
+            font-size: 3rem; 
+            margin-bottom: 15px; 
+            color: var(--frost-white); 
+        }
+        
+        .empty-title { 
+            font-family: var(--font-display); 
+            font-weight: 700; 
+            font-size: 1.3rem; 
+            color: var(--pure-white); 
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* LOADING */
+        .loading { 
+            text-align: center; 
+            padding: 60px; 
+            color: var(--mist-white);
+        }
+        
+        .loading i { 
+            font-size: 2rem; 
+            margin-bottom: 15px; 
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.5rem; }
+            .teams-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">PSL <span>LINEUPS</span></div>
+        <div class="nav-links">
+            <a href="javascript:history.back()" class="nav-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+            <a href="index.html" class="nav-btn"><i class="fa-solid fa-home"></i></a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-title" id="tournamentName">TOURNAMENT LINEUPS</div>
+        <div class="hero-sub" id="tournamentGame">Loading...</div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statTeams">0</div>
+                <div class="hero-stat-label">Teams</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value" id="statPlayers">0</div>
+                <div class="hero-stat-label">Players</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="teams-grid" id="teamsGrid">
+            <div class="loading" style="grid-column: 1/-1;">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <div>Loading teams...</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC450kePwL6FdVXUSVli0bEP3DdnQs0qzU",
+            authDomain: "psl-esport.firebaseapp.com",
+            projectId: "psl-esport",
+            storageBucket: "psl-esport.firebasestorage.app",
+            messagingSenderId: "225108570173",
+            appId: "1:225108570173:web:b6483c02368908f3783a54"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const tournamentId = urlParams.get('id');
+
+        async function loadData() {
+            if(!tournamentId) {
+                document.getElementById('teamsGrid').innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div class="empty-title">NO TOURNAMENT ID</div>
+                        <div>Please provide a tournament ID</div>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                // Load tournament
+                const tourSnap = await getDoc(doc(db, "tournaments", tournamentId));
+                if(tourSnap.exists()) {
+                    const tour = tourSnap.data();
+                    document.getElementById('tournamentName').innerText = tour.title || 'TOURNAMENT';
+                    document.getElementById('tournamentGame').innerText = tour.game || '';
+                }
+
+                // Load registrations
+                const q = query(collection(db, "registrations"), where("tournamentId", "==", tournamentId));
+                const regSnap = await getDocs(q);
+                
+                let totalPlayers = 0;
+                const teams = [];
+                
+                for(const regDoc of regSnap.docs) {
+                    const reg = regDoc.data();
+                    if(reg.teamId) {
+                        const teamSnap = await getDoc(doc(db, "teams", reg.teamId));
+                        if(teamSnap.exists()) {
+                            const team = teamSnap.data();
+                            teams.push({
+                                id: reg.teamId,
+                                regId: regDoc.id,
+                                ...team,
+                                status: reg.status || 'pending'
+                            });
+                            totalPlayers += (team.roster || []).length;
+                        }
+                    }
+                }
+                
+                document.getElementById('statTeams').innerText = teams.length;
+                document.getElementById('statPlayers').innerText = totalPlayers;
+                
+                renderTeams(teams);
+            } catch(e) { 
+                console.error(e);
+                document.getElementById('teamsGrid').innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div class="empty-title">ERROR LOADING</div>
+                        <div>Could not load tournament data</div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderTeams(teams) {
+            const grid = document.getElementById('teamsGrid');
+            
+            if(teams.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fa-solid fa-users-slash"></i>
+                        <div class="empty-title">NO TEAMS</div>
+                        <div>No teams have registered for this tournament yet</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = teams.map((team, i) => {
+                const roster = team.roster || [];
+                const previewPlayers = roster.slice(0, 5);
+                const moreCount = roster.length - 5;
+                
+                return `
+                    <div class="team-card animate__animated animate__fadeInUp" style="animation-delay: ${i * 0.05}s" onclick="viewLineup('${team.id}')">
+                        <div class="team-header">
+                            <img src="${team.logo || 'https://placehold.co/60'}" class="team-logo" onerror="this.src='https://placehold.co/60'">
+                            <div class="team-info">
+                                <div class="team-name">${team.teamName || 'Unknown'}</div>
+                                <div class="team-tag">${team.tag || ''}</div>
+                            </div>
+                            <div class="team-status ${team.status}">${team.status}</div>
+                        </div>
+                        <div class="team-lineup-preview">
+                            ${previewPlayers.map(p => `
+                                <div class="player-mini" title="${p.ign || p.name || 'Unknown'}">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                            `).join('')}
+                            ${moreCount > 0 ? `<div class="player-mini more">+${moreCount}</div>` : ''}
+                        </div>
+                        <div class="team-footer">
+                            <div class="team-players"><i class="fa-solid fa-users"></i> ${roster.length} Players</div>
+                            <button class="btn-view">View Lineup</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.viewLineup = (teamId) => {
+            window.location.href = `tour-lineup.html?tour=${tournamentId}&team=${teamId}`;
+        };
+
+        loadData();
+    </script>
+</body>
+</html>
